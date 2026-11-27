@@ -19,7 +19,7 @@ print("Imports complete.")
 
 class Args:
     train_file = '/kaggle/input/datasets/hasanmahmudabdullah/dfgdataset2/dataset_graphcodebert.jsonl'
-    gcb_dfg_weights = '' # TODO: /kaggle/input/<your-dataset>/saved_models/best_model.bin
+    gcb_dfg_weights = ''   # leave BLANK - the resolver finds saved_models/best_model.bin
     code_length = 384
     data_flow_length = 128
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
