@@ -5,14 +5,9 @@ An end-to-end vulnerability detection system for Android applications, and a lar
 empirical study of whether Data Flow Graph augmentation helps code transformers (CodeBERT,
 GraphCodeBERT, UniXcoder) on decompiled bytecode.
 
-> ## 📄 All results, methodology, decisions and limitations live in **[PAPER.md](PAPER.md)**
->
-> This README describes the repository and deliberately carries **no numbers**. Keeping results
-> in two places is what let six documents drift apart from each other; there is now exactly one
-> source of truth.
->
-> **Start at [PAPER.md](PAPER.md) Part 0** — a 30-second summary of what changed and why.
-> Part 1 is the live status board and open decisions.
+> 📄 Results, methodology and limitations are reported in the accompanying paper (citation
+> will be added on publication). This README describes the repository and deliberately carries
+> no result numbers; the raw result files are in `results/`.
 
 ---
 
@@ -68,14 +63,13 @@ graph TD
 
 | Path | Role |
 |---|---|
-| **[PAPER.md](PAPER.md)** | **single source of truth** — results, methodology, decisions, limitations |
 | corpus (on Kaggle, not in this repo) | the 199,960-entry corpus: [DFG Annotated Compiled Dataset](https://www.kaggle.com/datasets/hasanmahmudabdullah/dfgdataset2) |
 | `dataset_creation_scripts/` | raw APK → JSONL pipeline |
 | `training_notebooks/re_train/` | the six training notebooks, each carrying its run's outputs |
 | `training_notebooks/old_train/` | pre-remediation notebooks — historical, do not run |
 | `test_scripts/` | evaluation scripts and the APK scanner pipeline |
 | `results/` | result files and figures |
-| `APKs/` | the APKs used for real-world calibration |
+| `APKs/` | the open-source and deliberately vulnerable APKs used for real-world calibration (the commercial StarkVPN APK is not redistributed) |
 
 ---
 
@@ -89,7 +83,7 @@ graph TD
    your copy. To build the deduplicated version, run
    `dataset_creation_scripts/make_dedup_dataset.py` on it.
 3. **Training** — run any notebook in `training_notebooks/re_train/`. Hyperparameters and the
-   split are documented in [PAPER.md](PAPER.md) Part 4.
+   split are documented in the paper and set in each notebook's `Args`.
 4. **Evaluation** — the scripts in `test_scripts/` cover ROC/PR curves, per-source breakdown,
    TF-IDF baselines, imbalanced deployment simulation, qualitative false-negative extraction,
    and McNemar significance testing. They share the canonical split and duplicate-filter block
