@@ -1,0 +1,25 @@
+Canary: GraphCodeBERT text-only @ 384 (uniform length) -- seed 123
+==============================================================
+Model      : GraphCodeBERT text-only
+Start from : microsoft/graphcodebert-base  (cold start, public weights)
+Training   : 384 tokens, 10 epochs / patience 2, lr 2e-05
+Evaluation : 384 tokens
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : early stopping at epoch 7 (after 7 epochs)
+
+Accuracy   : 87.9888%
+ROC-AUC    : 0.9556
+F1         : 0.8755
+FN / FP    : 1,322 / 905
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=85.7786%  train_loss=0.3576  (1.02h)
+  epoch  2: val_acc=87.2476%  train_loss=0.2748  (2.05h)
+  epoch  3: val_acc=88.3291%  train_loss=0.2376  (3.07h)
+  epoch  4: val_acc=88.6541%  train_loss=0.2024  (4.09h)
+  epoch  5: val_acc=88.6791%  train_loss=0.1689  (5.12h)
+  epoch  6: val_acc=88.6104%  train_loss=0.1412  (6.14h)
+  epoch  7: val_acc=88.4978%  train_loss=0.1180  (7.16h)
+
+Provenance: test_scripts/canary_uniform_protocol/canary-gcb-text-384.ipynb
+Compare against: results/test3/test3_seed42_results.txt (87.7569%, same protocol except train_code_length=512)

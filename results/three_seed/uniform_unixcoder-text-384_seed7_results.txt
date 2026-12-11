@@ -1,0 +1,24 @@
+UniXcoder text-only @ 384 -- seed 7
+==============================================================
+Model      : UniXcoder text-only
+Start from : microsoft/unixcoder-base  (cold start, public weights)
+Training   : 384 tokens, 10 epochs / patience 2, lr 2e-05
+Evaluation : 384 tokens
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : early stopping at epoch 6 (after 6 epochs)
+
+Accuracy   : 88.2531%
+ROC-AUC    : 0.9591
+F1         : 0.8784
+FN / FP    : 1,287 / 891
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=85.9286%  train_loss=0.3582  (0.95h)
+  epoch  2: val_acc=87.6227%  train_loss=0.2650  (1.91h)
+  epoch  3: val_acc=88.4853%  train_loss=0.2220  (2.86h)
+  epoch  4: val_acc=88.7916%  train_loss=0.1796  (3.81h)
+  epoch  5: val_acc=88.4978%  train_loss=0.1460  (4.76h)
+  epoch  6: val_acc=88.7854%  train_loss=0.1193  (5.71h)
+
+Provenance: test_scripts/uniform_3seed/uniform-unixcoder-text-384-seed{args.seed}.ipynb
+Compare against: no prior reseeded baseline exists for UniXcoder text-only (noise-floor coverage run).

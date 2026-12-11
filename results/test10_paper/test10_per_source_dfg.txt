@@ -1,0 +1,199 @@
+Test 10 -- text-only vs DFG-aware attention, by data source
+==============================================================================
+Test set: 18,541 duplicate-filtered samples, threshold 0.50
+Delta = text accuracy minus DFG accuracy, in points. Positive favours text.
+
+Brace balance of the test set (paper, sec:quality: LVDAndro 16.7%, Draper 99.5%,
+Devign 97.4%, Juliet 100%). Two definitions, to show which one the paper used:
+  LVDAndro  n=7,482  balanced (proper nesting)  16.7%   equal counts  16.7%
+  Draper    n=6,856  balanced (proper nesting)  99.5%   equal counts  99.5%
+  Devign    n=2,388  balanced (proper nesting)  97.4%   equal counts  97.4%
+  Juliet    n=1,815  balanced (proper nesting) 100.0%   equal counts 100.0%
+
+Runs loaded (overall accuracy -- compare with the paper's tables):
+  CodeBERT       text seed    42  88.2045%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-text-384_seed42_probs.npy
+  CodeBERT       text seed   123  87.6814%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-text-384_seed123_probs.npy
+  CodeBERT       text seed     7  87.7083%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-text-384_seed7_probs.npy
+  CodeBERT       dfg  seed    42  87.9241%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-dfg-batch16_seed42_probs.npy
+  CodeBERT       dfg  seed   123  87.7299%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-dfg-batch16_seed123_probs.npy
+  CodeBERT       dfg  seed     7  87.5357%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_codebert-dfg-batch16_seed7_probs.npy
+  GraphCodeBERT  text seed    42  87.9348%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_gcbtext384_seed42_probs.npy
+  GraphCodeBERT  text seed   123  87.9888%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_gcbtext384_seed123_probs.npy
+  GraphCodeBERT  text seed     7  88.3178%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_gcbtext384_seed7_probs.npy
+  GraphCodeBERT  dfg  seed    42  87.7569%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_gcbdfgb16_seed42_probs.npy
+  GraphCodeBERT  dfg  seed   123  87.9618%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_gcbdfgb16_seed123_probs.npy
+  GraphCodeBERT  dfg  seed     7  87.8486%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_gcbdfgb16_seed7_probs.npy
+  UniXcoder      text seed    42  88.4364%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_unixcoder-text-384_seed42_probs.npy
+  UniXcoder      text seed   123  88.3987%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_unixcoder-text-384_seed123_probs.npy
+  UniXcoder      text seed     7  88.2531%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/uniform_unixcoder-text-384_seed7_probs.npy
+  UniXcoder      dfg  seed    42  88.2800%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_unixcoderdfg512_seed42_probs.npy
+  UniXcoder      dfg  seed   123  88.2854%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_unixcoderdfg512_seed123_probs.npy
+  UniXcoder      dfg  seed     7  88.1560%   C:\Users\User\Documents\Computer Security\Triple-Transformer-APK-Defense\results\three_seed/canary_unixcoderdfg512_seed7_probs.npy
+
+------------------------------------------------------------------------------
+CodeBERT  (seeds: 7, 42, 123)
+------------------------------------------------------------------------------
+  subset                            n  seed      text       DFG    delta         b/c   McN p  exact p
+  LVDAndro                      7,482     7   97.567%   97.594%   -0.027    46/48      0.918    0.918
+  LVDAndro                      7,482    42   97.902%   97.862%   +0.040    51/48      0.841    0.841
+  LVDAndro                      7,482   123   97.808%   97.661%   +0.147    47/36      0.272    0.272
+                                       mean                       +0.053  95% CI [-0.164, +0.271]  t(2)=1.06 p=0.401
+
+  Draper                        6,856     7   82.162%   82.030%   +0.131   319/310     0.750    0.750
+  Draper                        6,856    42   82.774%   82.337%   +0.438   277/247     0.205    0.205
+  Draper                        6,856   123   81.884%   81.957%   -0.073   336/341     0.878    0.878
+                                       mean                       +0.165  95% CI [-0.473, +0.804]  t(2)=1.11 p=0.381
+
+  Devign                        2,388     7   63.400%   62.353%   +1.047   299/274     0.316    0.316
+  Devign                        2,388    42   64.447%   63.652%   +0.796   260/241     0.421    0.421
+  Devign                        2,388   123   63.233%   63.861%   -0.628   259/274     0.544    0.544
+                                       mean                       +0.405  95% CI [-1.839, +2.649]  t(2)=0.78 p=0.519
+
+  Juliet                        1,815     7  100.000%  100.000%   +0.000     0/0       1.000    1.000
+  Juliet                        1,815    42  100.000%  100.000%   +0.000     0/0       1.000    1.000
+  Juliet                        1,815   123  100.000%  100.000%   +0.000     0/0       1.000    1.000
+                                       mean                       +0.000  95% CI [+0.000, +0.000]  t(2)=0.00 p=1.000
+
+  LVDAndro, balanced            1,249     7   98.159%   97.918%   +0.240     9/6       0.606    0.607
+  LVDAndro, balanced            1,249    42   98.078%   98.078%   +0.000     5/5       0.752    1.000
+  LVDAndro, balanced            1,249   123   98.239%   97.758%   +0.480     8/2       0.114    0.109
+                                       mean                       +0.240  95% CI [-0.356, +0.837]  t(2)=1.73 p=0.225
+
+  LVDAndro, unbalanced          6,233     7   97.449%   97.529%   -0.080    37/42      0.653    0.653
+  LVDAndro, unbalanced          6,233    42   97.866%   97.818%   +0.048    46/43      0.832    0.832
+  LVDAndro, unbalanced          6,233   123   97.722%   97.642%   +0.080    39/34      0.640    0.640
+                                       mean                       +0.016  95% CI [-0.195, +0.227]  t(2)=0.33 p=0.775
+
+  Draper+Devign (named C/C++)   9,244     7   77.315%   76.947%   +0.368   618/584     0.341    0.341
+  Draper+Devign (named C/C++)   9,244    42   78.040%   77.510%   +0.530   537/488     0.134    0.134
+  Draper+Devign (named C/C++)   9,244   123   77.066%   77.283%   -0.216   595/615     0.585    0.585
+                                       mean                       +0.227  95% CI [-0.748, +1.202]  t(2)=1.00 p=0.422
+
+  All balanced code            12,209     7   82.783%   82.497%   +0.287   621/586     0.328    0.328
+  All balanced code            12,209    42   83.365%   82.963%   +0.401   538/489     0.134    0.134
+  All balanced code            12,209   123   82.611%   82.742%   -0.131   597/613     0.666    0.666
+                                       mean                       +0.186  95% CI [-0.510, +0.882]  t(2)=1.15 p=0.370
+
+  All                          18,541     7   87.708%   87.536%   +0.173   664/632     0.389    0.389
+  All                          18,541    42   88.205%   87.924%   +0.280   588/536     0.128    0.128
+  All                          18,541   123   87.681%   87.730%   -0.049   642/651     0.824    0.824
+                                       mean                       +0.135  95% CI [-0.282, +0.551]  t(2)=1.39 p=0.298
+
+------------------------------------------------------------------------------
+GraphCodeBERT  (seeds: 7, 42, 123)
+------------------------------------------------------------------------------
+  subset                            n  seed      text       DFG    delta         b/c   McN p  exact p
+  LVDAndro                      7,482     7   97.527%   97.420%   +0.107    62/54      0.516    0.516
+  LVDAndro                      7,482    42   97.621%   97.193%   +0.428    88/56      0.010    0.010
+  LVDAndro                      7,482   123   97.755%   97.621%   +0.134    59/49      0.386    0.387
+                                       mean                       +0.223  95% CI [-0.219, +0.665]  t(2)=2.17 p=0.162
+
+  Draper                        6,856     7   83.401%   82.920%   +0.481   264/231     0.150    0.150
+  Draper                        6,856    42   83.387%   82.570%   +0.817   349/293     0.030    0.030
+  Draper                        6,856   123   82.351%   82.439%   -0.088   299/305     0.839    0.839
+                                       mean                       +0.404  95% CI [-0.732, +1.539]  t(2)=1.53 p=0.266
+
+  Devign                        2,388     7   64.698%   62.772%   +1.926   216/170     0.022    0.022
+  Devign                        2,388    42   61.474%   63.819%   -2.345   263/319     0.023    0.023
+  Devign                        2,388   123   64.447%   64.405%   +0.042   233/232     1.000    1.000
+                                       mean                       -0.126  95% CI [-5.443, +5.192]  t(2)=-0.10 p=0.928
+
+  Juliet                        1,815     7  100.000%  100.000%   +0.000     0/0       1.000    1.000
+  Juliet                        1,815    42  100.000%   99.945%   +0.055     1/0       1.000    1.000
+  Juliet                        1,815   123  100.000%  100.000%   +0.000     0/0       1.000    1.000
+                                       mean                       +0.018  95% CI [-0.061, +0.097]  t(2)=1.00 p=0.423
+
+  LVDAndro, balanced            1,249     7   97.918%   97.998%   -0.080     5/6       1.000    1.000
+  LVDAndro, balanced            1,249    42   98.078%   97.438%   +0.641    11/3       0.061    0.057
+  LVDAndro, balanced            1,249   123   98.078%   98.078%   +0.000     6/6       0.773    1.000
+                                       mean                       +0.187  95% CI [-0.794, +1.168]  t(2)=0.82 p=0.499
+
+  LVDAndro, unbalanced          6,233     7   97.449%   97.305%   +0.144    57/48      0.435    0.435
+  LVDAndro, unbalanced          6,233    42   97.529%   97.144%   +0.385    77/53      0.044    0.043
+  LVDAndro, unbalanced          6,233   123   97.690%   97.529%   +0.160    53/43      0.358    0.358
+                                       mean                       +0.230  95% CI [-0.104, +0.564]  t(2)=2.96 p=0.098
+
+  Draper+Devign (named C/C++)   9,244     7   78.570%   77.715%   +0.855   480/401     0.009    0.009
+  Draper+Devign (named C/C++)   9,244    42   77.726%   77.726%   +0.000   612/612     0.977    1.000
+  Draper+Devign (named C/C++)   9,244   123   77.726%   77.780%   -0.054   532/537     0.903    0.903
+                                       mean                       +0.267  95% CI [-0.999, +1.533]  t(2)=0.91 p=0.460
+
+  All balanced code            12,209     7   83.717%   83.094%   +0.622   479/403     0.012    0.012
+  All balanced code            12,209    42   83.103%   82.980%   +0.123   620/605     0.689    0.689
+  All balanced code            12,209   123   83.086%   83.135%   -0.049   533/539     0.879    0.879
+                                       mean                       +0.232  95% CI [-0.635, +1.099]  t(2)=1.15 p=0.368
+
+  All                          18,541     7   88.318%   87.849%   +0.469   542/455     0.006    0.006
+  All                          18,541    42   87.935%   87.757%   +0.178   701/668     0.387    0.387
+  All                          18,541   123   87.989%   87.962%   +0.027   591/586     0.907    0.907
+                                       mean                       +0.225  95% CI [-0.334, +0.783]  t(2)=1.73 p=0.226
+
+------------------------------------------------------------------------------
+UniXcoder  (seeds: 7, 42, 123)
+------------------------------------------------------------------------------
+  subset                            n  seed      text       DFG    delta         b/c   McN p  exact p
+  LVDAndro                      7,482     7   97.688%   97.661%   +0.027    49/47      0.919    0.919
+  LVDAndro                      7,482    42   97.527%   97.688%   -0.160    57/69      0.327    0.327
+  LVDAndro                      7,482   123   97.487%   97.648%   -0.160    38/50      0.241    0.241
+                                       mean                       -0.098  95% CI [-0.366, +0.170]  t(2)=-1.57 p=0.257
+
+  Draper                        6,856     7   83.751%   83.460%   +0.292   289/269     0.421    0.421
+  Draper                        6,856    42   83.824%   83.810%   +0.015   287/286     1.000    1.000
+  Draper                        6,856   123   83.883%   83.649%   +0.233   211/195     0.457    0.457
+                                       mean                       +0.180  95% CI [-0.183, +0.543]  t(2)=2.13 p=0.167
+
+  Devign                        2,388     7   62.688%   62.856%   -0.168   260/264     0.896    0.896
+  Devign                        2,388    42   64.405%   62.730%   +1.675   347/307     0.127    0.127
+  Devign                        2,388   123   64.070%   63.358%   +0.712   197/180     0.410    0.410
+                                       mean                       +0.740  95% CI [-1.550, +3.029]  t(2)=1.39 p=0.299
+
+  Juliet                        1,815     7  100.000%  100.000%   +0.000     0/0       1.000    1.000
+  Juliet                        1,815    42  100.000%  100.000%   +0.000     0/0       1.000    1.000
+  Juliet                        1,815   123  100.000%  100.000%   +0.000     0/0       1.000    1.000
+                                       mean                       +0.000  95% CI [+0.000, +0.000]  t(2)=0.00 p=1.000
+
+  LVDAndro, balanced            1,249     7   97.998%   98.319%   -0.320     4/8       0.386    0.388
+  LVDAndro, balanced            1,249    42   97.838%   98.319%   -0.480     5/11      0.211    0.210
+  LVDAndro, balanced            1,249   123   97.838%   97.998%   -0.160     5/7       0.773    0.774
+                                       mean                       -0.320  95% CI [-0.718, +0.078]  t(2)=-3.46 p=0.074
+
+  LVDAndro, unbalanced          6,233     7   97.626%   97.529%   +0.096    45/39      0.585    0.586
+  LVDAndro, unbalanced          6,233    42   97.465%   97.561%   -0.096    52/58      0.634    0.634
+  LVDAndro, unbalanced          6,233   123   97.417%   97.577%   -0.160    33/43      0.302    0.302
+                                       mean                       -0.053  95% CI [-0.385, +0.278]  t(2)=-0.69 p=0.560
+
+  Draper+Devign (named C/C++)   9,244     7   78.310%   78.137%   +0.173   549/533     0.648    0.648
+  Draper+Devign (named C/C++)   9,244    42   78.808%   78.364%   +0.444   634/593     0.253    0.253
+  Draper+Devign (named C/C++)   9,244   123   78.765%   78.408%   +0.357   408/375     0.253    0.253
+                                       mean                       +0.325  95% CI [-0.019, +0.668]  t(2)=4.07 p=0.055
+
+  All balanced code            12,209     7   83.512%   83.365%   +0.147   550/532     0.605    0.605
+  All balanced code            12,209    42   83.848%   83.561%   +0.287   634/599     0.333    0.333
+  All balanced code            12,209   123   83.823%   83.586%   +0.238   408/379     0.318    0.318
+                                       mean                       +0.224  95% CI [+0.048, +0.399]  t(2)=5.49 p=0.032
+
+  All                          18,541     7   88.253%   88.156%   +0.097   598/580     0.620    0.620
+  All                          18,541    42   88.436%   88.280%   +0.156   691/662     0.447    0.447
+  All                          18,541   123   88.399%   88.285%   +0.113   446/425     0.498    0.498
+                                       mean                       +0.122  95% CI [+0.046, +0.198]  t(2)=6.90 p=0.020
+
+==============================================================================
+Mean delta (text - DFG, points) per subset; [seeds favouring text / seeds]
+==============================================================================
+  (A) CodeBERT
+  (B) GraphCodeBERT
+  (C) UniXcoder
+  subset                                   (A)             (B)             (C)
+  LVDAndro                        +0.053 [2/3]    +0.223 [3/3]    -0.098 [1/3]
+  Draper                          +0.165 [2/3]    +0.404 [2/3]    +0.180 [3/3]
+  Devign                          +0.405 [2/3]    -0.126 [2/3]    +0.740 [2/3]
+  Juliet                          +0.000 [0/3]    +0.018 [1/3]    +0.000 [0/3]
+  LVDAndro, balanced              +0.240 [2/3]    +0.187 [1/3]    -0.320 [0/3]
+  LVDAndro, unbalanced            +0.016 [2/3]    +0.230 [3/3]    -0.053 [1/3]
+  Draper+Devign (named C/C++)     +0.227 [2/3]    +0.267 [1/3]    +0.325 [3/3]
+  All balanced code               +0.186 [2/3]    +0.232 [2/3]    +0.224 [3/3]
+  All                             +0.135 [2/3]    +0.225 [3/3]    +0.122 [3/3]
+
+Reading guide: Juliet is near 100% for every model, so its delta carries
+no information. Subsets under ~1,000 samples give wide intervals; use the
+exact p there. These are exploratory comparisons, not new hypothesis tests.

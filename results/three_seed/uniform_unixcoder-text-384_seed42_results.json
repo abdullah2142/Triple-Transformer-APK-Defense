@@ -1,0 +1,62 @@
+{
+  "seed": 42,
+  "accuracy": 0.8843643816406882,
+  "roc_auc": 0.9594388181299484,
+  "f1": 0.8832116788321168,
+  "false_negatives": 1046,
+  "false_positives": 1098,
+  "test_set_size": 18541,
+  "duplicate_filtered": true,
+  "best_val_accuracy": 0.8901669062949303,
+  "stop_reason": "early stopping at epoch 6",
+  "epochs_run": 6,
+  "config": {
+    "start_from": "microsoft/unixcoder-base",
+    "cold_start": true,
+    "train_code_length": 384,
+    "eval_code_length": 384,
+    "num_train_epochs": 10,
+    "patience": 2,
+    "train_batch_size": 16,
+    "learning_rate": 2e-05,
+    "split_seed": 42
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.361085846016753,
+      "val_acc": 0.8607863974495218,
+      "elapsed_h": 1.033629005021519
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.26437964165537625,
+      "val_acc": 0.880915171594674,
+      "elapsed_h": 2.0636149264044232
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.22033587800862559,
+      "val_acc": 0.8886041132712383,
+      "elapsed_h": 3.091280557579464
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.18104277676453273,
+      "val_acc": 0.8901669062949303,
+      "elapsed_h": 4.122438216540549
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.14386440617297466,
+      "val_acc": 0.8894167656435582,
+      "elapsed_h": 5.1485055405563775
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.11586648898496038,
+      "val_acc": 0.8882290429455523,
+      "elapsed_h": 6.174125116268794
+    }
+  ]
+}

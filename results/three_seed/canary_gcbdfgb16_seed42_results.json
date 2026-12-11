@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "arm": "dfg",
+  "accuracy": 0.8775686316811391,
+  "roc_auc": 0.9519192172680024,
+  "f1": 0.8749449096518289,
+  "false_negatives": 1212,
+  "false_positives": 1058,
+  "test_set_size": 18541,
+  "duplicate_filtered": true,
+  "best_val_accuracy": 0.8849159217353254,
+  "stop_reason": "time budget at epoch 7: elapsed 9.62h, another epoch would reach 11.03h",
+  "epochs_run": 7,
+  "config": {
+    "start_from": "microsoft/graphcodebert-base",
+    "cold_start": true,
+    "code_length": 384,
+    "data_flow_length": 128,
+    "train_batch_size": 16,
+    "gradient_accumulation_steps": 1,
+    "effective_batch_size": 16,
+    "num_train_epochs": 10,
+    "patience": 2,
+    "learning_rate": 2e-05,
+    "warmup_ratio": 0.1,
+    "split_seed": 42,
+    "cudnn_deterministic": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.36539803504815876,
+      "val_acc": 0.858598487216353,
+      "elapsed_h": 1.401715186436971
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.27867174530359107,
+      "val_acc": 0.8713508782896793,
+      "elapsed_h": 2.7859336268901824
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.24414489582665225,
+      "val_acc": 0.8762893042445459,
+      "elapsed_h": 4.165914763543341
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.20749140630291765,
+      "val_acc": 0.8806651247108833,
+      "elapsed_h": 5.537324235373073
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.17685064974297218,
+      "val_acc": 0.8818528474088891,
+      "elapsed_h": 6.903742029401991
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.14950385831301533,
+      "val_acc": 0.8849159217353254,
+      "elapsed_h": 8.267619382871521
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.12642576593538138,
+      "val_acc": 0.8836031755954241,
+      "elapsed_h": 9.624827875693638
+    }
+  ]
+}

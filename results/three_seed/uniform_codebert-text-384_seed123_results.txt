@@ -1,0 +1,27 @@
+CodeBERT text-only @ 384 -- seed 123
+==============================================================
+Model      : CodeBERT text-only
+Start from : microsoft/codebert-base  (cold start, public weights)
+Training   : 384 tokens, 10 epochs / patience 2, lr 2e-05
+Evaluation : 384 tokens
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : early stopping at epoch 9 (after 9 epochs)
+
+Accuracy   : 87.6814%
+ROC-AUC    : 0.9527
+F1         : 0.8733
+FN / FP    : 1,284 / 1,000
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=85.7723%  train_loss=0.3731  (1.08h)
+  epoch  2: val_acc=86.8850%  train_loss=0.2795  (2.15h)
+  epoch  3: val_acc=87.9977%  train_loss=0.2479  (3.22h)
+  epoch  4: val_acc=88.0353%  train_loss=0.2206  (4.30h)
+  epoch  5: val_acc=88.5354%  train_loss=0.1906  (5.36h)
+  epoch  6: val_acc=88.5166%  train_loss=0.1662  (6.43h)
+  epoch  7: val_acc=88.6604%  train_loss=0.1454  (7.49h)
+  epoch  8: val_acc=88.3541%  train_loss=0.1253  (8.54h)
+  epoch  9: val_acc=88.1728%  train_loss=0.1078  (9.57h)
+
+Provenance: test_scripts/uniform_3seed/uniform-codebert-text-384-seed{args.seed}.ipynb
+Compare against: no prior reseeded baseline exists for CodeBERT text-only (noise-floor coverage run).

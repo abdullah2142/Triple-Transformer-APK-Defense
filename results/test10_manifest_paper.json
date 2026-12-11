@@ -1,0 +1,20 @@
+[
+  {"backbone": "CodeBERT",      "arm": "text", "seed": 42,  "path": "three_seed/uniform_codebert-text-384_seed42_probs.npy"},
+  {"backbone": "CodeBERT",      "arm": "text", "seed": 123, "path": "three_seed/uniform_codebert-text-384_seed123_probs.npy"},
+  {"backbone": "CodeBERT",      "arm": "text", "seed": 7,   "path": "three_seed/uniform_codebert-text-384_seed7_probs.npy"},
+  {"backbone": "CodeBERT",      "arm": "dfg",  "seed": 42,  "path": "three_seed/uniform_codebert-dfg-batch16_seed42_probs.npy"},
+  {"backbone": "CodeBERT",      "arm": "dfg",  "seed": 123, "path": "three_seed/uniform_codebert-dfg-batch16_seed123_probs.npy"},
+  {"backbone": "CodeBERT",      "arm": "dfg",  "seed": 7,   "path": "three_seed/uniform_codebert-dfg-batch16_seed7_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "text", "seed": 42,  "path": "three_seed/canary_gcbtext384_seed42_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "text", "seed": 123, "path": "three_seed/uniform_gcbtext384_seed123_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "text", "seed": 7,   "path": "three_seed/uniform_gcbtext384_seed7_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "dfg",  "seed": 42,  "path": "three_seed/canary_gcbdfgb16_seed42_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "dfg",  "seed": 123, "path": "three_seed/canary_gcbdfgb16_seed123_probs.npy"},
+  {"backbone": "GraphCodeBERT", "arm": "dfg",  "seed": 7,   "path": "three_seed/canary_gcbdfgb16_seed7_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "text", "seed": 42,  "path": "three_seed/uniform_unixcoder-text-384_seed42_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "text", "seed": 123, "path": "three_seed/uniform_unixcoder-text-384_seed123_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "text", "seed": 7,   "path": "three_seed/uniform_unixcoder-text-384_seed7_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "dfg",  "seed": 42,  "path": "three_seed/canary_unixcoderdfg512_seed42_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "dfg",  "seed": 123, "path": "three_seed/canary_unixcoderdfg512_seed123_probs.npy"},
+  {"backbone": "UniXcoder",     "arm": "dfg",  "seed": 7,   "path": "three_seed/canary_unixcoderdfg512_seed7_probs.npy"}
+]

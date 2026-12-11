@@ -1,0 +1,26 @@
+CodeBERT + DFG @ 384+128 -- seed 42
+==============================================================
+Model      : CodeBERT + DFG-aware attention
+Start from : microsoft/codebert-base  (cold start, public weights)
+Budget     : 384 code + 128 DFG nodes
+Batch      : 16 x 1 = 16 effective
+Training   : 10 epochs / patience 2, lr 2e-05, 10% warmup
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : early stopping at epoch 7 (after 7 epochs)
+
+Accuracy   : 87.9241%
+ROC-AUC    : 0.9558
+F1         : 0.8769
+FN / FP    : 1,177 / 1,062
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=85.9911%  train_loss=0.3779  (1.31h)
+  epoch  2: val_acc=87.4664%  train_loss=0.2804  (2.62h)
+  epoch  3: val_acc=87.9727%  train_loss=0.2480  (3.92h)
+  epoch  4: val_acc=88.3666%  train_loss=0.2194  (5.23h)
+  epoch  5: val_acc=88.9917%  train_loss=0.1951  (6.54h)
+  epoch  6: val_acc=88.3416%  train_loss=0.1683  (7.85h)
+  epoch  7: val_acc=88.0665%  train_loss=0.1479  (9.15h)
+
+Provenance: test_scripts/uniform_3seed/uniform-codebert-dfg-batch16-seed{args.seed}.ipynb
+Compare against: no prior reseeded baseline exists for CodeBERT+DFG (noise-floor coverage run).

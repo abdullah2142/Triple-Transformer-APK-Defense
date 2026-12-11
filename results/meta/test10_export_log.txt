@@ -1,0 +1,7 @@
+Split: train=163,967 val=15,997 test=19,996
+Duplicate filter: dropped 1,455 test entries (7.28%) that are byte-identical to a train/val sample -> 18,541 clean test entries
+Exported per-sample metadata (4 .npy files, about 0.9 MB in total) to /kaggle/working
+  LVDAndro  n=7,482  brace-balanced  16.7%   equal counts  16.7%
+  Draper    n=6,856  brace-balanced  99.5%   equal counts  99.5%
+  Devign    n=2,388  brace-balanced  97.4%   equal counts  97.4%
+  Juliet    n=1,815  brace-balanced 100.0%   equal counts 100.0%

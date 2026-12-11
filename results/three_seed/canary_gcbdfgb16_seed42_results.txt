@@ -1,0 +1,26 @@
+Canary: GraphCodeBERT + DFG @ effective batch 16 (uniform batch) -- seed 42
+==============================================================
+Model      : GraphCodeBERT + DFG-aware attention
+Start from : microsoft/graphcodebert-base  (cold start, public weights)
+Budget     : 384 code + 128 DFG nodes
+Batch      : 16 x 1 = 16 effective
+Training   : 10 epochs / patience 2, lr 2e-05, 10% warmup
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : time budget at epoch 7: elapsed 9.62h, another epoch would reach 11.03h (after 7 epochs)
+
+Accuracy   : 87.7569%
+ROC-AUC    : 0.9519
+F1         : 0.8749
+FN / FP    : 1,212 / 1,058
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=85.8598%  train_loss=0.3654  (1.40h)
+  epoch  2: val_acc=87.1351%  train_loss=0.2787  (2.79h)
+  epoch  3: val_acc=87.6289%  train_loss=0.2441  (4.17h)
+  epoch  4: val_acc=88.0665%  train_loss=0.2075  (5.54h)
+  epoch  5: val_acc=88.1853%  train_loss=0.1769  (6.90h)
+  epoch  6: val_acc=88.4916%  train_loss=0.1495  (8.27h)
+  epoch  7: val_acc=88.3603%  train_loss=0.1264  (9.62h)
+
+Provenance: test_scripts/canary_uniform_protocol/canary-gcb-dfg-batch16.ipynb
+Compare against: results/test3b/test3b_dfgseed42_results.txt (87.9348%, same protocol except gradient_accumulation_steps=2)

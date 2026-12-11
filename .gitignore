@@ -15,6 +15,10 @@ venv/
 dataset/
 # Keep any small config json if needed, but exclude the big datasets
 !draper_config.json
+# Small result files of the three-seed runs and the per-source analysis
+!results/three_seed/*.json
+!results/test10_manifest_paper.json
+!results/test10_paper/*.json
 
 # Processed Data & Caches
 cached_dataset.pt

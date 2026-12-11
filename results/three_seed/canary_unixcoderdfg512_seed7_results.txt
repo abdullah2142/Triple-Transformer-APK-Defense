@@ -1,0 +1,26 @@
+Canary: UniXcoder + DFG @ 384+128 (uniform length) -- seed 7
+==============================================================
+Model      : UniXcoder + DFG-aware attention
+Start from : microsoft/unixcoder-base  (cold start, public weights)
+Budget     : 384 code + 128 DFG nodes
+Batch      : 8 x 2 = 16 effective
+Training   : 10 epochs / patience 2, lr 2e-05, 10% warmup
+Test set   : 18,541 samples, duplicate-filtered
+Stopped    : early stopping at epoch 7 (after 7 epochs)
+
+Accuracy   : 88.1560%
+ROC-AUC    : 0.9572
+F1         : 0.8802
+FN / FP    : 1,086 / 1,110
+
+Per-epoch validation accuracy:
+  epoch  1: val_acc=86.8975%  train_loss=0.3568  (1.32h)
+  epoch  2: val_acc=87.6539%  train_loss=0.2661  (2.63h)
+  epoch  3: val_acc=88.4791%  train_loss=0.2234  (3.94h)
+  epoch  4: val_acc=88.7229%  train_loss=0.1817  (5.25h)
+  epoch  5: val_acc=88.9729%  train_loss=0.1458  (6.55h)
+  epoch  6: val_acc=88.7416%  train_loss=0.1192  (7.85h)
+  epoch  7: val_acc=88.5291%  train_loss=0.0966  (9.15h)
+
+Provenance: test_scripts/canary_uniform_protocol/canary-unixcoder-dfg-512.ipynb
+Compare against: results/test2_auc_results.txt filtered UniXcoder+DFG row (88.3124%, same mechanism, code_length=256/data_flow_length=64)
