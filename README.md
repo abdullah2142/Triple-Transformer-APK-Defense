@@ -21,10 +21,18 @@ to zero within a pre-specified bound. Where the DFG model trades fewer false neg
 false positives, the trade is not consistent across seeds, and on GraphCodeBERT the text-only
 model reproduces it by moving its decision threshold.
 
-**Why**: JADX decompilation strips meaningful identifier names, replacing them with
-machine-generated tokens such as `class_336` and `method_1192`. The DFG edges still exist, but
-they connect semantically empty tokens — the graph is structurally present and informationally
-empty.
+**Not just broken graphs.** Splitting the same test set by source shows the same picture on the
+human-written C/C++ from Draper and Devign, where identifiers keep their original names and
+almost every function is well-formed: text-only is again slightly ahead for all three
+backbones, and no difference is significant. Within LVDAndro, records with balanced and
+unbalanced braces show no consistent pattern either.
+
+**What the errors point to.** JADX decompilation replaces identifier names with
+machine-generated tokens such as `class_336` and `method_1192`, so the DFG edges connect
+placeholders. Functions with such names are missed far more often, by text-only and DFG-aware
+models alike. Because the DFG does not help on named C/C++ either, lost names explain the
+models' misses but not, on their own, the absence of a DFG benefit. The only named code that is
+not near 100% accuracy is C/C++, so this benchmark cannot separate names from language.
 
 ## Contributions
 
@@ -34,8 +42,9 @@ empty.
 2. **200k DFG-annotated vulnerability corpus** — balanced across four sources, released as the
    exact corpus the models were trained on, together with a deduplication script
    (`dataset_creation_scripts/make_dedup_dataset.py`) that produces the deduplicated version.
-3. **Informative negative finding with a mechanistic explanation**, grounded in qualitative
-   analysis of the model's most confident false negatives.
+3. **A controlled negative result**: six configurations, three paired seeds each, on one
+   duplicate-filtered test set, with equivalence testing, a per-source breakdown, and a
+   qualitative analysis of the most confident false negatives.
 
 ---
 
@@ -65,10 +74,16 @@ graph TD
 |---|---|
 | corpus (on Kaggle, not in this repo) | the 199,960-entry corpus: [DFG Annotated Compiled Dataset](https://www.kaggle.com/datasets/hasanmahmudabdullah/dfgdataset2) |
 | `dataset_creation_scripts/` | raw APK → JSONL pipeline |
-| `training_notebooks/re_train/` | the six training notebooks, each carrying its run's outputs |
+| `training_notebooks/re_train/` | the six single-run training notebooks, each carrying its run's outputs |
+| `test_scripts/uniform_3seed/`, `test_scripts/canary_uniform_protocol/` | the six notebooks behind the three-seed comparison (one per backbone and arm; each Kaggle version is one seed) |
 | `training_notebooks/old_train/` | pre-remediation notebooks — historical, do not run |
 | `test_scripts/` | evaluation scripts and the APK scanner pipeline |
 | `results/` | result files and figures |
+| `results/three_seed/` | the 18 runs of the paper's main comparison (3 backbones × text/DFG × seeds 42, 123, 7): per-sample probabilities, `results.txt` and `results.json` for each |
+| `results/meta/` | per-sample labels, source and brace balance of the 18,541 test samples, exported once from the corpus so the per-source analysis runs without it |
+| `results/test10_manifest_paper.json`, `results/test10_paper/` | the manifest pairing the 18 runs, and the per-source report built from it |
+| `results/test3/`, `results/test3b/` | earlier five-seed GraphCodeBERT experiments (text-only and DFG-aware) |
+| `results/superseded/` | runs replaced by later protocols — kept for the record, not used in the paper |
 | `APKs/` | the open-source and deliberately vulnerable APKs used for real-world calibration (the commercial StarkVPN APK is not redistributed) |
 
 ---
@@ -98,7 +113,19 @@ graph TD
 6. **Statistics without GPUs** — the per-sample predicted probabilities behind the reported
    results are in `results/`, so the paired tests, TOST, McNemar and overlap analyses
    (`aggregate_test3*.py`, `tost_equivalence.py`, `test-8-significance-testing.py`,
-   `fn_overlap.py`) can be rerun without retraining.
+   `fn_overlap.py`) can be rerun without retraining. The 18 runs of the main three-seed
+   comparison are in `results/three_seed/`. Predictions are thresholded with a strict
+   `p > 0.5`, which matches the training notebooks' argmax on exact ties.
+7. **Per-source comparison** — compares text-only and DFG-aware runs within each data source,
+   from the committed files alone:
+   ```bash
+   python test_scripts/test-10-per-source-dfg.py --meta results/meta \
+       --manifest results/test10_manifest_paper.json --out results/test10_paper
+   python test_scripts/test-10-figure.py --json results/test10_paper/test10_per_source_dfg.json \
+       --out-gap per_source_dfg.pdf --out-paired per_source_accuracy.pdf
+   ```
+   `results/meta/` was produced on Kaggle by `test_scripts/test-10-export-metadata.ipynb`,
+   which reads the corpus read-only; rerun it only if you change the split.
 
 ## Requirements
 
